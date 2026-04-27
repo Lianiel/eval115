@@ -6,22 +6,22 @@
 <title>115年評鑑準備清單</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f2f2ee;color:#1a1a1a;font-size:15px;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f2f2ee;color:#1a1a1a;font-size:19px;}
 .header{background:white;padding:14px 16px 10px;border-bottom:1px solid #e0e0d8;position:sticky;top:0;z-index:100;}
-.header h1{font-size:17px;font-weight:600;margin-bottom:8px;}
+.header h1{font-size:21px;font-weight:600;margin-bottom:8px;}
 .stats{display:flex;gap:8px;margin-bottom:10px;}
-.stat{background:#f2f2ee;border-radius:8px;padding:5px 12px;font-size:13px;color:#666;}
+.stat{background:#f2f2ee;border-radius:8px;padding:5px 12px;font-size:17px;color:#666;}
 .stat b{color:#1a1a1a;}
 .filter-row{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;}
 .filter-row::-webkit-scrollbar{display:none;}
-.fbtn{font-size:12px;padding:5px 13px;border-radius:99px;border:1px solid #ccc;background:white;color:#555;white-space:nowrap;flex-shrink:0;}
+.fbtn{font-size:16px;padding:5px 13px;border-radius:99px;border:1px solid #ccc;background:white;color:#555;white-space:nowrap;flex-shrink:0;}
 .fbtn.active{background:#1a1a1a;color:white;border-color:#1a1a1a;}
 .content{padding:12px;}
 .sec{margin-bottom:12px;background:white;border-radius:12px;overflow:hidden;border:1px solid #e8e8e2;}
 .sec-hd{padding:10px 14px;display:flex;align-items:center;gap:8px;}
 .sec-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
-.sec-title{font-size:14px;font-weight:600;flex:1;}
-.sec-prog{font-size:12px;opacity:0.65;}
+.sec-title{font-size:18px;font-weight:600;flex:1;}
+.sec-prog{font-size:16px;opacity:0.65;}
 .pbar{height:3px;background:#f0f0ea;}
 .pbar-fill{height:100%;transition:width 0.3s;}
 .item-row{display:flex;align-items:flex-start;padding:12px 14px;border-top:1px solid #f0f0ea;}
@@ -31,43 +31,43 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;backgrou
 .cb.ck{background:#1D9E75;border-color:#1D9E75;}
 .cb.ck::after{content:'';display:block;width:6px;height:10px;border:2.5px solid white;border-top:none;border-left:none;transform:rotate(42deg) translate(-1px,-1px);}
 .item-mid{flex:1;min-width:0;cursor:pointer;}
-.item-title{font-size:15px;line-height:1.5;color:#1a1a1a;}
+.item-title{font-size:19px;line-height:1.5;color:#1a1a1a;}
 .item-row.done .item-title{text-decoration:line-through;opacity:0.45;}
-.item-desc{font-size:12px;color:#888;margin-top:2px;line-height:1.5;}
+.item-desc{font-size:16px;color:#888;margin-top:2px;line-height:1.5;}
 .item-row.done .item-desc{opacity:0.4;}
 .tags{margin-top:4px;display:flex;flex-wrap:wrap;gap:4px;}
-.tag{font-size:11px;padding:2px 7px;border-radius:4px;}
+.tag{font-size:15px;padding:2px 7px;border-radius:4px;}
 .td{background:#E6F1FB;color:#185FA5;}
 .tf{background:#EAF3DE;color:#3B6D11;}
 .ts{background:#FAEEDA;color:#854F0B;}
-.expand-btn{padding:2px 6px;margin-left:6px;flex-shrink:0;cursor:pointer;font-size:18px;color:#aaa;line-height:1;background:none;border:none;}
+.expand-btn{padding:2px 6px;margin-left:6px;flex-shrink:0;cursor:pointer;font-size:22px;color:#aaa;line-height:1;background:none;border:none;}
 .detail{display:none;padding:12px 14px 14px;background:#fafaf8;border-top:1px solid #eeeee8;}
 .detail.open{display:block;}
 .field{margin-bottom:10px;}
-.field label{display:block;font-size:12px;color:#666;margin-bottom:4px;font-weight:500;}
+.field label{display:block;font-size:16px;color:#666;margin-bottom:4px;font-weight:500;}
 .field input[type=number],.field input[type=text],.field textarea,.field select{
-  width:100%;padding:9px 11px;border:1px solid #ddd;border-radius:8px;font-size:14px;background:white;color:#1a1a1a;
+  width:100%;padding:9px 11px;border:1px solid #ddd;border-radius:8px;font-size:18px;background:white;color:#1a1a1a;
   -webkit-appearance:none;appearance:none;
 }
 .field textarea{min-height:72px;resize:vertical;line-height:1.5;}
 .field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23999' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px;}
 .radio-group{display:flex;gap:8px;}
-.radio-btn{flex:1;padding:8px;border:1.5px solid #ddd;border-radius:8px;text-align:center;font-size:14px;cursor:pointer;background:white;color:#555;}
+.radio-btn{flex:1;padding:8px;border:1.5px solid #ddd;border-radius:8px;text-align:center;font-size:18px;cursor:pointer;background:white;color:#555;}
 .radio-btn.sel{border-color:#1D9E75;background:#E1F5EE;color:#0F6E56;font-weight:500;}
-.calc-result{font-size:13px;color:#0F6E56;font-weight:500;margin-top:4px;padding:6px 10px;background:#E1F5EE;border-radius:6px;display:none;}
+.calc-result{font-size:17px;color:#0F6E56;font-weight:500;margin-top:4px;padding:6px 10px;background:#E1F5EE;border-radius:6px;display:none;}
 .calc-result.show{display:block;}
 .photos-area{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;}
 .photo-thumb{width:72px;height:72px;border-radius:8px;object-fit:cover;border:1px solid #e0e0d8;cursor:pointer;}
 .photo-del{position:relative;display:inline-block;}
-.photo-del-btn{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;background:#e24b4a;color:white;border:none;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;}
+.photo-del-btn{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;background:#e24b4a;color:white;border:none;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;}
 .add-photo-btn{width:72px;height:72px;border:1.5px dashed #ccc;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-direction:column;cursor:pointer;gap:2px;background:white;}
 .add-photo-btn span:first-child{font-size:22px;color:#ccc;}
-.add-photo-btn span:last-child{font-size:10px;color:#aaa;}
+.add-photo-btn span:last-child{font-size:14px;color:#aaa;}
 .file-input{display:none;}
 .storage-bar{height:3px;background:#f0f0ea;border-radius:99px;overflow:hidden;margin-top:6px;}
 .storage-fill{height:100%;background:#1D9E75;transition:width 0.3s;border-radius:99px;}
-.storage-label{font-size:11px;color:#aaa;margin-top:2px;}
-.reset-btn{display:block;margin:4px auto 16px;padding:9px 20px;border:1px solid #ddd;background:white;border-radius:8px;font-size:13px;color:#999;width:100%;max-width:320px;}
+.storage-label{font-size:15px;color:#aaa;margin-top:2px;}
+.reset-btn{display:block;margin:4px auto 16px;padding:9px 20px;border:1px solid #ddd;background:white;border-radius:8px;font-size:17px;color:#999;width:100%;max-width:320px;}
 .lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:999;align-items:center;justify-content:center;}
 .lightbox.open{display:flex;}
 .lightbox img{max-width:94vw;max-height:88vh;border-radius:8px;object-fit:contain;}
@@ -321,7 +321,7 @@ function updatePhotos(id){
   photos.forEach((p,i)=>{
     if(p.startsWith('__file__:')){
       const name=p.replace('__file__:','');
-      html+=`<div class="photo-del" style="display:flex;align-items:center;background:#f0f0ea;border-radius:8px;padding:6px 8px;font-size:12px;color:#555;max-width:160px;gap:4px;">
+      html+=`<div class="photo-del" style="display:flex;align-items:center;background:#f0f0ea;border-radius:8px;padding:6px 8px;font-size:16px;color:#555;max-width:160px;gap:4px;">
         <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">📄 ${name}</span>
         <button class="photo-del-btn" style="position:static;margin-left:4px;" onclick="deletePhoto('${id}',${i})">✕</button>
       </div>`;
@@ -403,7 +403,7 @@ function buildDetailHTML(item){
   if(hasDocs){
     html+=`<div class="field"><label>上傳佐證照片 / 截圖 / 文件</label>
       <div class="photos-area" id="photos_${id}"></div>
-      <div style="font-size:11px;color:#aaa;margin-top:4px;">可上傳多張；照片自動壓縮存於手機瀏覽器中</div>
+      <div style="font-size:15px;color:#aaa;margin-top:4px;">可上傳多張；照片自動壓縮存於手機瀏覽器中</div>
     </div>`;
   }
 
@@ -485,4 +485,3 @@ render();
 </script>
 </body>
 </html>
-
