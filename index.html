@@ -1,1 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>115年評鑑準備清單</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f2f2ee;color:#1a1a1a;font-size:15px;}
+.header{background:white;padding:14px 16px 10px;border-bottom:1px solid #e0e0d8;position:sticky;top:0;z-index:100;}
+.header h1{font-size:17px;font-weight:600;margin-bottom:8px;}
+.stats{display:flex;gap:8px;margin-bottom:10px;}
+.stat{background:#f2f2ee;border-radius:8px;padding:5px 12px;font-size:13px;color:#666;}
+.stat b{color:#1a1a1a;}
+.filter-row{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.filter-row::-webkit-scrollbar{display:none;}
+.fbtn{font-size:12px;padding:5px 13px;border-radius:99px;border:1px solid #ccc;background:white;color:#555;white-space:nowrap;flex-shrink:0;}
+.fbtn.active{background:#1a1a1a;color:white;border-color:#1a1a1a;}
+.content{padding:12px;}
+.sec{margin-bottom:12px;background:white;border-radius:12px;overflow:hidden;border:1px solid #e8e8e2;}
+.sec-hd{padding:10px 14px;display:flex;align-items:center;gap:8px;}
+.sec-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.sec-title{font-size:14px;font-weight:600;flex:1;}
+.sec-prog{font-size:12px;opacity:0.65;}
+.pbar{height:3px;background:#f0f0ea;}
+.pbar-fill{height:100%;transition:width 0.3s;}
+.item-row{display:flex;align-items:flex-start;padding:12px 14px;border-top:1px solid #f0f0ea;}
+.item-row.open{background:#fafaf8;}
+.cb-area{padding-top:2px;margin-right:10px;flex-shrink:0;}
+.cb{width:22px;height:22px;border:2px solid #ccc;border-radius:5px;display:flex;align-items:center;justify-content:center;background:white;cursor:pointer;}
+.cb.ck{background:#1D9E75;border-color:#1D9E75;}
+.cb.ck::after{content:'';display:block;width:6px;height:10px;border:2.5px solid white;border-top:none;border-left:none;transform:rotate(42deg) translate(-1px,-1px);}
+.item-mid{flex:1;min-width:0;cursor:pointer;}
+.item-title{font-size:15px;line-height:1.5;color:#1a1a1a;}
+.item-row.done .item-title{text-decoration:line-through;opacity:0.45;}
+.item-desc{font-size:12px;color:#888;margin-top:2px;line-height:1.5;}
+.item-row.done .item-desc{opacity:0.4;}
+.tags{margin-top:4px;display:flex;flex-wrap:wrap;gap:4px;}
+.tag{font-size:11px;padding:2px 7px;border-radius:4px;}
+.td{background:#E6F1FB;color:#185FA5;}
+.tf{background:#EAF3DE;color:#3B6D11;}
+.ts{background:#FAEEDA;color:#854F0B;}
+.expand-btn{padding:2px 6px;margin-left:6px;flex-shrink:0;cursor:pointer;font-size:18px;color:#aaa;line-height:1;background:none;border:none;}
+.detail{display:none;padding:12px 14px 14px;background:#fafaf8;border-top:1px solid #eeeee8;}
+.detail.open{display:block;}
+.field{margin-bottom:10px;}
+.field label{display:block;font-size:12px;color:#666;margin-bottom:4px;font-weight:500;}
+.field input[type=number],.field input[type=text],.field textarea,.field select{
+  width:100%;padding:9px 11px;border:1px solid #ddd;border-radius:8px;font-size:14px;background:white;color:#1a1a1a;
+  -webkit-appearance:none;appearance:none;
+}
+.field textarea{min-height:72px;resize:vertical;line-height:1.5;}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23999' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px;}
+.radio-group{display:flex;gap:8px;}
+.radio-btn{flex:1;padding:8px;border:1.5px solid #ddd;border-radius:8px;text-align:center;font-size:14px;cursor:pointer;background:white;color:#555;}
+.radio-btn.sel{border-color:#1D9E75;background:#E1F5EE;color:#0F6E56;font-weight:500;}
+.calc-result{font-size:13px;color:#0F6E56;font-weight:500;margin-top:4px;padding:6px 10px;background:#E1F5EE;border-radius:6px;display:none;}
+.calc-result.show{display:block;}
+.photos-area{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;}
+.photo-thumb{width:72px;height:72px;border-radius:8px;object-fit:cover;border:1px solid #e0e0d8;cursor:pointer;}
+.photo-del{position:relative;display:inline-block;}
+.photo-del-btn{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;background:#e24b4a;color:white;border:none;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;}
+.add-photo-btn{width:72px;height:72px;border:1.5px dashed #ccc;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-direction:column;cursor:pointer;gap:2px;background:white;}
+.add-photo-btn span:first-child{font-size:22px;color:#ccc;}
+.add-photo-btn span:last-child{font-size:10px;color:#aaa;}
+.file-input{display:none;}
+.storage-bar{height:3px;background:#f0f0ea;border-radius:99px;overflow:hidden;margin-top:6px;}
+.storage-fill{height:100%;background:#1D9E75;transition:width 0.3s;border-radius:99px;}
+.storage-label{font-size:11px;color:#aaa;margin-top:2px;}
+.reset-btn{display:block;margin:4px auto 16px;padding:9px 20px;border:1px solid #ddd;background:white;border-radius:8px;font-size:13px;color:#999;width:100%;max-width:320px;}
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:999;align-items:center;justify-content:center;}
+.lightbox.open{display:flex;}
+.lightbox img{max-width:94vw;max-height:88vh;border-radius:8px;object-fit:contain;}
+.lightbox-close{position:fixed;top:16px;right:18px;font-size:28px;color:white;cursor:pointer;z-index:1000;background:none;border:none;}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>115年評鑑準備清單</h1>
+  <div class="stats">
+    <div class="stat">完成 <b id="done-count">0</b> / <b id="total-count">0</b></div>
+    <div class="stat">剩餘 <b id="remain-count">0</b> 項</div>
+  </div>
+  <div class="filter-row">
+    <button class="fbtn active" onclick="setFilter('all',this)">全部</button>
+    <button class="fbtn" onclick="setFilter('data',this)">數據統計</button>
+    <button class="fbtn" onclick="setFilter('doc',this)">佐證文件</button>
+    <button class="fbtn" onclick="setFilter('sys',this)">系統操作</button>
+    <button class="fbtn" onclick="setFilter('undone',this)">未完成</button>
+  </div>
+</div>
+
+<div class="content">
+  <div id="list"></div>
+  <div style="margin:0 0 8px;padding:10px 14px;background:white;border-radius:10px;border:1px solid #e8e8e2;">
+    <div class="storage-label">儲存空間使用量（照片存在手機瀏覽器內）</div>
+    <div class="storage-bar"><div class="storage-fill" id="storage-fill" style="width:0%"></div></div>
+    <div class="storage-label" id="storage-label">計算中...</div>
+  </div>
+  <button class="reset-btn" onclick="resetAll()">重置所有進度與資料</button>
+</div>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<script>
+const STORE_KEY = 'eval115v3';
+
+const fieldDefs = {
+  i1:[{type:'num',label:'志工總人數（114年底）',key:'total',unit:'人'}],
+  i2:[
+    {type:'num',label:'完成基礎訓練人數',key:'basic',unit:'人'},
+    {type:'num',label:'完成特殊訓練人數',key:'special',unit:'人'},
+    {type:'calc',label:'訓練完成率（自動計算）',key:'rate',ref:['i1.total','i2.basic'],formula:'pct'}
+  ],
+  i5:[
+    {type:'num',label:'持有紀錄冊人數（114年底）',key:'book',unit:'人'},
+    {type:'calc',label:'領冊比例（自動計算）',key:'bookRate',ref:['i1.total','i5.book'],formula:'pct'}
+  ],
+  i8:[{type:'sel',label:'保險投保方式',key:'insType',opts:['縣府協助投保','自行投保','未有投保']}],
+  i9:[
+    {type:'num',label:'114年實際投保人數',key:'ins114',unit:'人'},
+    {type:'calc',label:'投保比例（自動計算）',key:'insRate',ref:['i1.total','i9.ins114'],formula:'pct'}
+  ],
+  i11:[{type:'sel',label:'參與聯繫會報次數（113-114年）',key:'confCnt',opts:['參加4次','參加3次','參加2次','參加1次','無參加']}],
+  i12:[{type:'sel',label:'系統登錄狀況',key:'sysLog',opts:['113、114年每年皆有定期登錄','113、114年期間僅登錄過1次','未曾登錄過']}],
+  i13:[
+    {type:'num',label:'系統已建置志工人數',key:'built',unit:'人'},
+    {type:'calc',label:'資料建置率（自動計算）',key:'buildRate',ref:['i1.total','i13.built'],formula:'pct'}
+  ],
+  i15:[{type:'radio',label:'是否訂定志工管理辦法',key:'hasMgmt',opts:['是','否']}],
+  i16:[{type:'radio',label:'是否有不適任志工輔導/離場機制',key:'hasExit',opts:['是','否']}],
+  i17:[{type:'radio',label:'是否有辦理志工考核',key:'hasReview',opts:['是','否']}],
+  i18:[{type:'sel',label:'參與聯繫會報次數',key:'confCnt2',opts:['參加4次','參加3次','參加2次','參加1次','無參加']}],
+  i19:[
+    {type:'num',label:'113年志工及幹部會議次數',key:'mtg113',unit:'次'},
+    {type:'num',label:'114年志工及幹部會議次數',key:'mtg114',unit:'次'}
+  ],
+  i20:[{type:'radio',label:'是否自辦志願服務表揚',key:'selfAward',opts:['是','否']}],
+  i21:[{type:'radio',label:'是否協助申請縣/衛福部表揚',key:'govAward',opts:['是','否']}],
+  i22:[{type:'radio',label:'是否協助申請榮譽卡',key:'honorCard',opts:['是','否']}],
+  i30:[
+    {type:'num',label:'112年服務人次',key:'svc112',unit:'人次'},
+    {type:'num',label:'113年服務人次',key:'svc113',unit:'人次'},
+    {type:'num',label:'114年服務人次',key:'svc114',unit:'人次'},
+    {type:'num',label:'112年服務時數',key:'hrs112',unit:'小時'},
+    {type:'num',label:'113年服務時數',key:'hrs113',unit:'小時'},
+    {type:'num',label:'114年服務時數',key:'hrs114',unit:'小時'}
+  ],
+  i31:[
+    {type:'num',label:'112年高齡志工人數',key:'elder112',unit:'人'},
+    {type:'num',label:'113年高齡志工人數',key:'elder113',unit:'人'},
+    {type:'num',label:'114年高齡志工人數',key:'elder114',unit:'人'}
+  ]
+};
+
+const sections = [
+  {id:'s1',title:'志工人數與訓練',color:'#378ADD',bg:'#E6F1FB',items:[
+    {id:'i1',title:'統計114年底志工總人數',desc:'填問卷第6題用，包含在籍全部志工人數',tags:['data']},
+    {id:'i2',title:'統計完成基礎訓練+特殊訓練人數',desc:'填問卷第7題；同時計算比例供評鑑第三構面(五)使用',tags:['data']},
+    {id:'i3',title:'製作志工完成訓練名冊',desc:'應備文件：列出姓名、完成訓練日期，作為評鑑佐證',tags:['doc']},
+    {id:'i4',title:'統計各年度志工教育訓練辦理情形',desc:'113、114年各年度辦理或督促參與訓練的紀錄，含課程名稱、日期、人數',tags:['doc']}
+  ]},
+  {id:'s2',title:'志願服務紀錄冊',color:'#639922',bg:'#EAF3DE',items:[
+    {id:'i5',title:'統計114年底持有紀錄冊人數',desc:'填問卷第8題；計算領冊比例',tags:['data']},
+    {id:'i6',title:'調出衛福部系統領冊登錄截圖',desc:'應備文件：顯示領冊情形的系統畫面截圖',tags:['sys','doc']},
+    {id:'i7',title:'準備志願服務半年概況表',desc:'應備文件：114年度成果報告表（含領冊情形欄位）',tags:['doc']}
+  ]},
+  {id:'s3',title:'志工保險',color:'#EF9F27',bg:'#FAEEDA',items:[
+    {id:'i8',title:'確認113–114年保險投保方式',desc:'填問卷第9題：縣府協助投保 / 自行投保 / 未投保，三擇一',tags:['data']},
+    {id:'i9',title:'統計114年度實際投保人數',desc:'填問卷第10題；若未投保填0',tags:['data']},
+    {id:'i10',title:'備妥保險相關文件',desc:'如投保收據、保單影本，供複評佐證用',tags:['doc']}
+  ]},
+  {id:'s4',title:'衛福部系統登錄',color:'#EF9F27',bg:'#FFF3E0',items:[
+    {id:'i11',title:'確認113、114年服務/訓練時數登錄狀況',desc:'填問卷第12題：每年定期登錄 / 僅1次 / 未曾登錄',tags:['sys']},
+    {id:'i12',title:'截圖系統登錄畫面（113、114年）',desc:'應備文件：衛福部志願服務整合系統登錄截圖',tags:['sys','doc']},
+    {id:'i13',title:'計算系統資料建置率',desc:'評鑑(三)用；建置率＝已建置志工數÷在籍志工總數，目標100%',tags:['data','sys']},
+    {id:'i14',title:'準備志工簽到簿與服務時數統計表',desc:'應備文件：配合系統截圖一起提交',tags:['doc']}
+  ]},
+  {id:'s5',title:'志工管理制度',color:'#7F77DD',bg:'#EEEDFE',items:[
+    {id:'i15',title:'確認是否有訂定志工管理辦法',desc:'填問卷第13題；若無，建議盡快建立一份基本辦法',tags:['doc']},
+    {id:'i16',title:'確認是否有「不適任志工輔導/離場」機制',desc:'評鑑(九)用；若有，備妥相關規定文件',tags:['doc']},
+    {id:'i17',title:'確認113–114年是否有辦理志工考核',desc:'填問卷第14題；若有，備妥考核紀錄',tags:['doc']}
+  ]},
+  {id:'s6',title:'聯繫會報與會議',color:'#1D9E75',bg:'#E1F5EE',items:[
+    {id:'i18',title:'確認113–114年參加聯繫會報次數',desc:'填問卷第11題；由社會處核對，填與會者資訊即可',tags:['data']},
+    {id:'i19',title:'確認113–114年志工及幹部會議次數',desc:'評鑑(二)用；每年2次以上得滿分3分，備妥會議記錄和照片',tags:['data','doc']}
+  ]},
+  {id:'s7',title:'表揚獎勵與志工福利',color:'#D4537E',bg:'#FBEAF0',items:[
+    {id:'i20',title:'確認是否自辦志願服務表揚獎勵',desc:'填問卷第15題；若有，備妥表揚活動照片或公告',tags:['doc']},
+    {id:'i21',title:'確認是否協助申請衛福部/縣政府表揚',desc:'填問卷第16題；若有，備妥申請公文或核准通知',tags:['doc']},
+    {id:'i22',title:'確認是否協助申請榮譽卡',desc:'填問卷第17題；若有，備妥申請紀錄',tags:['doc']},
+    {id:'i23',title:'列出單位提供的志工福利項目',desc:'填問卷第18題（可複選）：交通費/聯誼活動/三節禮品/健檢/制服等',tags:['data']}
+  ]},
+  {id:'s8',title:'政策規劃與網絡建構',color:'#378ADD',bg:'#EBF4FC',items:[
+    {id:'i24',title:'備妥113、114年志願服務運用計畫書',desc:'評鑑第一構面（滿4分）；兩年各1份',tags:['doc']},
+    {id:'i25',title:'備妥志工工作手冊、服務流程說明',desc:'配合計畫書一起提交的佐證文件',tags:['doc']},
+    {id:'i26',title:'製作社會資源網絡圖/表',desc:'評鑑第二構面(三)；列出與哪些單位連結、合作內容、資源類型',tags:['doc']},
+    {id:'i27',title:'備妥跨單位合作成果紀錄',desc:'照片、公文、合作備忘錄等均可',tags:['doc']}
+  ]},
+  {id:'s9',title:'宣導資料',color:'#639922',bg:'#F0F7E6',items:[
+    {id:'i28',title:'收集宣導資料、刊物或社群貼文截圖',desc:'評鑑第四構面；印製品掃描、FB/LINE社群截圖均可，113–114年',tags:['doc']}
+  ]},
+  {id:'s10',title:'服務項目與年度數據',color:'#888780',bg:'#F1EFE8',items:[
+    {id:'i29',title:'列出運用志工辦理的所有活動與服務類型',desc:'填問卷第19題（可複選）；同時作為複評簡報的服務亮點',tags:['data']},
+    {id:'i30',title:'統計各年度服務人次與服務時數（112–114年）',desc:'複評自評表「團隊概況」需填寫三年數據對比',tags:['data']},
+    {id:'i31',title:'統計高齡志工人數（112–114年）',desc:'複評自評表用；三年變化趨勢',tags:['data']}
+  ]}
+];
+
+let filter='all';
+let store = {};
+try{ store=JSON.parse(localStorage.getItem(STORE_KEY)||'{}'); }catch(e){}
+
+function save(){ try{localStorage.setItem(STORE_KEY,JSON.stringify(store));}catch(e){alert('儲存空間已滿，請刪除部分照片後再試。');} }
+
+function getItem(id){ if(!store[id])store[id]={}; return store[id]; }
+
+function setFilter(f,btn){
+  filter=f;
+  document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+
+function toggleDone(id){
+  const d=getItem(id); d.done=!d.done; save(); updateStats(); updateSection(id);
+  const row=document.getElementById('row_'+id);
+  if(row) row.classList.toggle('done',!!d.done);
+  const cb=document.getElementById('cb_'+id);
+  if(cb) cb.classList.toggle('ck',!!d.done);
+}
+
+function toggleDetail(id){
+  const det=document.getElementById('det_'+id);
+  const row=document.getElementById('row_'+id);
+  if(!det)return;
+  const open=det.classList.contains('open');
+  det.classList.toggle('open',!open);
+  row.classList.toggle('open',!open);
+  document.getElementById('exp_'+id).textContent=open?'›':'‹';
+}
+
+function autoSaveField(id,key,val){
+  const d=getItem(id); d[key]=val; save();
+  recalc(id);
+}
+
+function recalc(id){
+  const defs=fieldDefs[id]||[];
+  defs.filter(f=>f.type==='calc').forEach(f=>{
+    const el=document.getElementById('calc_'+id+'_'+f.key);
+    if(!el)return;
+    const [refA,refB]=f.ref;
+    const [aid,ak]=refA.split('.');
+    const [bid,bk]=refB.split('.');
+    const a=parseFloat(getItem(aid)[ak])||0;
+    const b=parseFloat(getItem(bid)[bk])||0;
+    if(a>0&&b>=0){
+      const pct=Math.round(b/a*100);
+      el.textContent=pct+'%（'+b+' ÷ '+a+'）';
+      el.classList.add('show');
+    }else{ el.classList.remove('show'); }
+  });
+}
+
+function compressImage(file,cb){
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const img=new Image();
+    img.onload=()=>{
+      const MAX=900;
+      let w=img.width,h=img.height;
+      if(w>MAX||h>MAX){ if(w>h){h=Math.round(h*MAX/w);w=MAX;}else{w=Math.round(w*MAX/h);h=MAX;} }
+      const canvas=document.createElement('canvas');
+      canvas.width=w; canvas.height=h;
+      canvas.getContext('2d').drawImage(img,0,0,w,h);
+      cb(canvas.toDataURL('image/jpeg',0.72));
+    };
+    img.src=e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function addPhoto(id,input){
+  const files=input.files;
+  if(!files||!files.length)return;
+  const d=getItem(id);
+  if(!d.photos)d.photos=[];
+  let processed=0;
+  Array.from(files).forEach(file=>{
+    if(file.type.startsWith('image/')){
+      compressImage(file,data64=>{
+        d.photos.push(data64); processed++;
+        if(processed===files.length){ save(); updatePhotos(id); updateStorageBar(); }
+      });
+    } else {
+      d.photos.push('__file__:'+file.name); processed++;
+      if(processed===files.length){ save(); updatePhotos(id); updateStorageBar(); }
+    }
+  });
+  input.value='';
+}
+
+function deletePhoto(id,idx){
+  const d=getItem(id);
+  if(!d.photos)return;
+  d.photos.splice(idx,1);
+  save(); updatePhotos(id); updateStorageBar();
+}
+
+function updatePhotos(id){
+  const container=document.getElementById('photos_'+id);
+  if(!container)return;
+  const d=getItem(id);
+  const photos=d.photos||[];
+  let html='';
+  photos.forEach((p,i)=>{
+    if(p.startsWith('__file__:')){
+      const name=p.replace('__file__:','');
+      html+=`<div class="photo-del" style="display:flex;align-items:center;background:#f0f0ea;border-radius:8px;padding:6px 8px;font-size:12px;color:#555;max-width:160px;gap:4px;">
+        <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">📄 ${name}</span>
+        <button class="photo-del-btn" style="position:static;margin-left:4px;" onclick="deletePhoto('${id}',${i})">✕</button>
+      </div>`;
+    } else {
+      html+=`<div class="photo-del"><img class="photo-thumb" src="${p}" onclick="openLightbox('${p}')" alt=""><button class="photo-del-btn" onclick="deletePhoto('${id}',${i})">✕</button></div>`;
+    }
+  });
+  html+=`<label class="add-photo-btn"><span>+</span><span>加入</span><input type="file" class="file-input" accept="image/*,application/pdf" multiple onchange="addPhoto('${id}',this)"></label>`;
+  container.innerHTML=html;
+}
+
+function updateStats(){
+  const allItems=sections.flatMap(s=>s.items);
+  const total=allItems.length;
+  const done=allItems.filter(i=>getItem(i.id).done).length;
+  document.getElementById('done-count').textContent=done;
+  document.getElementById('total-count').textContent=total;
+  document.getElementById('remain-count').textContent=total-done;
+}
+
+function updateSection(itemId){
+  sections.forEach(sec=>{
+    if(!sec.items.find(i=>i.id===itemId))return;
+    const done=sec.items.filter(i=>getItem(i.id).done).length;
+    const pct=Math.round(done/sec.items.length*100);
+    const el=document.getElementById('pbar_'+sec.id);
+    const pr=document.getElementById('prog_'+sec.id);
+    if(el)el.style.width=pct+'%';
+    if(pr)pr.textContent=done+'/'+sec.items.length;
+  });
+}
+
+function updateStorageBar(){
+  try{
+    const used=new Blob([JSON.stringify(store)]).size;
+    const maxKB=5*1024*1024;
+    const pct=Math.min(100,Math.round(used/maxKB*100));
+    document.getElementById('storage-fill').style.width=pct+'%';
+    document.getElementById('storage-fill').style.background=pct>80?'#e24b4a':'#1D9E75';
+    document.getElementById('storage-label').textContent='已使用約 '+Math.round(used/1024)+' KB / 5120 KB（'+pct+'%）';
+  }catch(e){}
+}
+
+function openLightbox(src){ document.getElementById('lightbox-img').src=src; document.getElementById('lightbox').classList.add('open'); }
+function closeLightbox(){ document.getElementById('lightbox').classList.remove('open'); document.getElementById('lightbox-img').src=''; }
+
+function buildDetailHTML(item){
+  const id=item.id;
+  const d=getItem(id);
+  const defs=fieldDefs[id]||[];
+  const hasDocs=item.tags.includes('doc')||item.tags.includes('sys');
+  let html='';
+
+  defs.forEach(f=>{
+    if(f.type==='num'){
+      const val=d[f.key]||'';
+      html+=`<div class="field"><label>${f.label}（${f.unit}）</label>
+        <input type="number" value="${val}" placeholder="請輸入數字" inputmode="numeric"
+          oninput="autoSaveField('${id}','${f.key}',this.value)">
+      </div>`;
+    } else if(f.type==='sel'){
+      html+=`<div class="field"><label>${f.label}</label><select onchange="autoSaveField('${id}','${f.key}',this.value)">
+        <option value="">— 請選擇 —</option>
+        ${f.opts.map(o=>`<option value="${o}" ${d[f.key]===o?'selected':''}>${o}</option>`).join('')}
+      </select></div>`;
+    } else if(f.type==='radio'){
+      html+=`<div class="field"><label>${f.label}</label><div class="radio-group">
+        ${f.opts.map(o=>`<div class="radio-btn ${d[f.key]===o?'sel':''}" onclick="selectRadio('${id}','${f.key}','${o}',this)">${o}</div>`).join('')}
+      </div></div>`;
+    } else if(f.type==='calc'){
+      html+=`<div class="calc-result" id="calc_${id}_${f.key}"></div>`;
+    }
+  });
+
+  html+=`<div class="field"><label>備註 / 補充說明</label>
+    <textarea placeholder="記錄相關說明、數字來源、待確認事項..." oninput="autoSaveField('${id}','note',this.value)">${d.note||''}</textarea>
+  </div>`;
+
+  if(hasDocs){
+    html+=`<div class="field"><label>上傳佐證照片 / 截圖 / 文件</label>
+      <div class="photos-area" id="photos_${id}"></div>
+      <div style="font-size:11px;color:#aaa;margin-top:4px;">可上傳多張；照片自動壓縮存於手機瀏覽器中</div>
+    </div>`;
+  }
+
+  return html;
+}
+
+function selectRadio(id,key,val,el){
+  el.closest('.radio-group').querySelectorAll('.radio-btn').forEach(b=>b.classList.remove('sel'));
+  el.classList.add('sel');
+  autoSaveField(id,key,val);
+}
+
+function render(){
+  const container=document.getElementById('list');
+  container.innerHTML='';
+  sections.forEach(sec=>{
+    let items=sec.items;
+    if(filter==='data') items=items.filter(i=>i.tags.includes('data'));
+    else if(filter==='doc') items=items.filter(i=>i.tags.includes('doc'));
+    else if(filter==='sys') items=items.filter(i=>i.tags.includes('sys'));
+    else if(filter==='undone') items=items.filter(i=>!getItem(i.id).done);
+    if(!items.length)return;
+
+    const secDone=sec.items.filter(i=>getItem(i.id).done).length;
+    const pct=Math.round(secDone/sec.items.length*100);
+
+    const div=document.createElement('div');
+    div.className='sec';
+    let itemsHTML=items.map(item=>{
+      const d=getItem(item.id);
+      const tagHTML=item.tags.map(t=>
+        t==='data'?'<span class="tag td">數據統計</span>':
+        t==='doc'?'<span class="tag tf">佐證文件</span>':
+        '<span class="tag ts">系統操作</span>').join('');
+      return `
+        <div class="item-row ${d.done?'done':''}" id="row_${item.id}">
+          <div class="cb-area" onclick="toggleDone('${item.id}')">
+            <div class="cb ${d.done?'ck':''}" id="cb_${item.id}"></div>
+          </div>
+          <div class="item-mid" onclick="toggleDetail('${item.id}')">
+            <div class="item-title">${item.title}</div>
+            <div class="item-desc">${item.desc}</div>
+            <div class="tags">${tagHTML}</div>
+          </div>
+          <button class="expand-btn" id="exp_${item.id}" onclick="toggleDetail('${item.id}')">›</button>
+        </div>
+        <div class="detail" id="det_${item.id}">${buildDetailHTML(item)}</div>`;
+    }).join('');
+
+    div.innerHTML=`
+      <div class="sec-hd" style="background:${sec.bg};">
+        <div class="sec-dot" style="background:${sec.color};"></div>
+        <span class="sec-title" style="color:${sec.color};">${sec.title}</span>
+        <span class="sec-prog" style="color:${sec.color};" id="prog_${sec.id}">${secDone}/${sec.items.length}</span>
+      </div>
+      <div class="pbar"><div class="pbar-fill" id="pbar_${sec.id}" style="width:${pct}%;background:${sec.color};"></div></div>
+      ${itemsHTML}`;
+    container.appendChild(div);
+  });
+
+  sections.flatMap(s=>s.items).forEach(item=>{
+    if(item.tags.includes('doc')||item.tags.includes('sys')) updatePhotos(item.id);
+    recalc(item.id);
+  });
+
+  updateStats();
+  updateStorageBar();
+}
+
+function resetAll(){
+  if(confirm('確定要清除所有進度、數據與照片嗎？此動作無法復原。')){
+    store={};
+    localStorage.removeItem(STORE_KEY);
+    render();
+  }
+}
+
+render();
+</script>
+</body>
+</html>
 
