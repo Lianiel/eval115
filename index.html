@@ -88,7 +88,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;backgrou
     <button class="fbtn" onclick="setFilter('doc',this)">佐證文件</button>
     <button class="fbtn" onclick="setFilter('sys',this)">系統操作</button>
     <button class="fbtn" onclick="setFilter('undone',this)">未完成</button>
-    <a href="https://forms.gle/d6b9uuaJVK6hvKPo8" target="_blank" class="fbtn" style="background:#1D9E75;color:white;border-color:#1D9E75;text-decoration:none;">📋 填寫問卷</a>
+    <button class="fbtn" style="background:#1D9E75;color:white;border-color:#1D9E75;" onclick="showFormInfo()">📋 填寫問卷</button>
   </div>
 </div>
 
@@ -105,6 +105,50 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;backgrou
 <div class="lightbox" id="lightbox" onclick="closeLightbox()">
   <button class="lightbox-close" onclick="closeLightbox()">✕</button>
   <img id="lightbox-img" src="" alt="">
+</div>
+
+<div class="lightbox" id="form-info-panel" onclick="closeFormInfo(event)">
+  <div onclick="event.stopPropagation()" style="background:white;border-radius:16px;padding:20px 18px;max-width:90vw;width:420px;max-height:85vh;overflow-y:auto;">
+    <h2 style="font-size:21px;font-weight:600;color:#1a1a1a;margin-bottom:14px;text-align:center;">📋 115年評鑑線上問卷</h2>
+    
+    <div style="background:#FFF3E0;border-left:4px solid #EF9F27;padding:12px 14px;border-radius:8px;margin-bottom:16px;">
+      <div style="font-size:17px;font-weight:600;color:#BA7517;margin-bottom:6px;">⏰ 填報期限</div>
+      <div style="font-size:16px;color:#854F0B;line-height:1.6;">建議於 <strong>5月中旬前</strong> 完成填寫，以利資料檢核</div>
+    </div>
+    
+    <div style="background:#E1F5EE;border-left:4px solid #1D9E75;padding:12px 14px;border-radius:8px;margin-bottom:16px;">
+      <div style="font-size:17px;font-weight:600;color:#0F6E56;margin-bottom:6px;">🎁 填寫回饋</div>
+      <div style="font-size:16px;color:#0F6E56;line-height:1.6;">完成填寫者將獲得<strong>精美小禮品乙份</strong>，於下半年度聯繫會報中公開致贈</div>
+    </div>
+    
+    <div style="background:#EBF4FC;border-left:4px solid #378ADD;padding:12px 14px;border-radius:8px;margin-bottom:16px;">
+      <div style="font-size:17px;font-weight:600;color:#185FA5;margin-bottom:8px;">📝 填寫前請備妥</div>
+      <div style="font-size:16px;color:#185FA5;line-height:1.7;">
+        • 單位全銜、聯絡人資訊<br>
+        • 114年底志工人數統計<br>
+        • 完成訓練、領冊人數<br>
+        • 保險投保狀況<br>
+        • 聯繫會報參與次數<br>
+        • 系統登錄狀況<br>
+        • 各項管理辦法、考核、表揚紀錄<br>
+        • 志工福利措施清單<br>
+        • 運用志工辦理的服務項目
+      </div>
+    </div>
+    
+    <div style="background:#FBEAF0;border-left:4px solid #D4537E;padding:12px 14px;border-radius:8px;margin-bottom:20px;">
+      <div style="font-size:17px;font-weight:600;color:#993556;margin-bottom:6px;">💡 貼心提醒</div>
+      <div style="font-size:16px;color:#993556;line-height:1.7;">
+        • 建議先用本清單備齊資料<br>
+        • 一次填完，避免中斷造成資料遺失<br>
+        • 填寫時間約 10-15 分鐘
+      </div>
+    </div>
+    
+    <a href="https://forms.gle/d6b9uuaJVK6hvKPo8" target="_blank" style="display:block;background:#1D9E75;color:white;text-align:center;padding:14px;border-radius:10px;font-weight:600;text-decoration:none;font-size:18px;margin-bottom:10px;">前往填寫問卷 →</a>
+    
+    <button onclick="closeFormInfo()" style="width:100%;background:white;border:1px solid #ddd;color:#666;padding:12px;border-radius:10px;font-size:16px;">稍後再填</button>
+  </div>
 </div>
 
 <script>
@@ -368,6 +412,9 @@ function updateStorageBar(){
 
 function openLightbox(src){ document.getElementById('lightbox-img').src=src; document.getElementById('lightbox').classList.add('open'); }
 function closeLightbox(){ document.getElementById('lightbox').classList.remove('open'); document.getElementById('lightbox-img').src=''; }
+
+function showFormInfo(){ document.getElementById('form-info-panel').classList.add('open'); }
+function closeFormInfo(e){ if(e) e.stopPropagation(); document.getElementById('form-info-panel').classList.remove('open'); }
 
 function buildDetailHTML(item){
   const id=item.id;
